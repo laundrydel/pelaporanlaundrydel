@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laundry Del - Sistem Pelaporan Modern</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar glass-effect">
+    <div class="nav-brand" onclick="showPage('home')">
+      <div class="brand-icon"><i class="fas fa-tshirt"></i></div>
+      Laundry Del
+    </div>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" id="nav-home" onclick="showPage('home')"><i class="fas fa-home"></i> Home</button>
+      <button class="nav-link" id="nav-form" onclick="handleLaporClick()" style="display: none;"><i class="fas fa-edit"></i> Lapor</button>
+      <button class="nav-link" id="nav-dashboard-user" onclick="handleCekStatusClick()" style="display: none;"><i class="fas fa-clipboard-list"></i> Dashboard</button>
+      <button class="nav-link btn-login" id="nav-login" onclick="showAuthModal()"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <button class="nav-link btn-danger" id="nav-logout" onclick="logout()" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </div>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="pulse-dot"></span> Sistem Online 24/7</div>
+        <h1 class="hero-title">
+          Sistem Pelaporan <span class="highlight">Laundry Del</span>
+        </h1>
+        <p class="hero-desc">Sampaikan keluhan Anda secara online & terstruktur. Kami berkomitmen memberikan respon cepat dan solusi terbaik untuk kepuasan Anda.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg btn-glow" onclick="handleLaporClick()"><i class="fas fa-paper-plane"></i> Buat Laporan Baru</button>
+          <button class="btn btn-secondary btn-lg" onclick="handleCekStatusClick()"><i class="fas fa-search"></i> Cek Status Laporan</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="main-visual">
+          <div class="visual-circle circle-1"></div>
+          <div class="visual-circle circle-2"></div>
+          <div class="visual-circle circle-3"></div>
+          <div class="main-icon"><i class="fas fa-tshirt"></i></div>
+          <div class="floating-card card-1"><i class="fas fa-shield-alt"></i> Terpercaya</div>
+          <div class="floating-card card-2"><i class="fas fa-bolt"></i> Cepat</div>
+          <div class="floating-card card-3"><i class="fas fa-headset"></i> 24/7 Support</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FITUR SECTION: Mengapa Memilih Kami?
+         ========================================== -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <h2 class="section-title">Mengapa Memilih Kami?</h2>
+        <p class="section-subtitle">Kami memberikan pelayanan terbaik untuk kepuasan Anda</p>
+      </div>
+
+      <div class="features-grid">
+        
+        <!-- Card 1: Respon Cepat -->
+        <div class="feature-card purple">
+          <div class="feature-icon-wrapper">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Respon 1-2 Hari</h3>
+          <p>Tim kami akan menanggapi laporan Anda dalam waktu 1-2 hari kerja dengan solusi terbaik.</p>
+          <div class="feature-link" onclick="showPage('form')">
+            Selengkapnya <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <!-- Card 2: Tracking -->
+        <div class="feature-card green">
+          <div class="feature-icon-wrapper">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h3>Tracking Online</h3>
+          <p>Pantau status laporan secara real-time langsung dari dashboard pengguna kapan saja.</p>
+          <div class="feature-link" onclick="showPage('dashboard-user')">
+            Selengkapnya <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <!-- Card 3: Bukti Foto -->
+        <div class="feature-card orange">
+          <div class="feature-icon-wrapper">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3>Bukti Foto</h3>
+          <p>Upload foto sebagai bukti untuk membantu proses verifikasi dan penanganan yang akurat.</p>
+          <div class="feature-link" onclick="showPage('form')">
+            Selengkapnya <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <!-- Card 4: Keamanan -->
+        <div class="feature-card blue">
+          <div class="feature-icon-wrapper">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3>Aman & Terpercaya</h3>
+          <p>Data Anda terlindungi dengan sistem keamanan terbaik dan enkripsi modern.</p>
+          <div class="feature-link" onclick="showPage('home')">
+            Selengkapnya <i class="fas fa-arrow-right"></i>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div class="section-header">
+        <h2 class="section-title">Cara Kerja Sistem</h2>
+      </div>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon"><i class="fas fa-edit"></i></div>
+          <h3>Buat Laporan</h3>
+          <p>Isi form pelaporan dengan detail keluhan Anda dan upload bukti foto</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon"><i class="fas fa-paper-plane"></i></div>
+          <h3>Submit Laporan</h3>
+          <p>Kirim laporan Anda dan tim kami akan segera memprosesnya</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon"><i class="fas fa-cogs"></i></div>
+          <h3>Proses Penanganan</h3>
+          <p>Tim kami akan menangani laporan Anda dalam 1-2 hari kerja</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-icon"><i class="fas fa-check-double"></i></div>
+          <h3>Selesai</h3>
+          <p>Laporan selesai dan Anda akan mendapat notifikasi</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FORM PAGE -->
+  <div id="page-form" class="page">
+    <div class="form-container">
+      <div class="form-header">
+        <div class="form-icon"><i class="fas fa-clipboard-list"></i></div>
+        <h2 class="section-title">Form Pelaporan</h2>
+        <p class="section-subtitle">Isi data berikut untuk melaporkan keluhan laundry Anda</p>
+      </div>
+      <div class="form-card glass-effect">
+        <form id="reportForm" onsubmit="submitReport(event)">
+          <div class="form-group">
+            <label><i class="fas fa-clock"></i> Waktu Laundry Diantar <span class="required">*</span></label>
+            <input type="text" id="orderNumber" class="form-input" placeholder="Contoh: 10 Mei 2026, 14:30" required>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-tag"></i> Kategori Masalah <span class="required">*</span></label>
+            <select id="category" class="form-select" required>
+              <option value="" disabled selected>Pilih Kategori</option>
+              <option value="Kualitas Cucian">🧺 Kualitas Cucian</option>
+              <option value="Kerusakan">🔧 Kerusakan Pakaian</option>
+              <option value="Terlambat">⏰ Terlambat</option>
+              <option value="Pelayanan">💬 Pelayanan</option>
+              <option value="Lainnya">📋 Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-comment-alt"></i> Deskripsi Masalah <span class="required">*</span></label>
+            <textarea id="description" class="form-textarea" placeholder="Jelaskan detail masalah..." required maxlength="500"></textarea>
+            <div class="char-counter"><span id="charCount">0</span>/500</div>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-camera"></i> Upload Bukti Foto</label>
+            <div class="file-upload-zone" id="dropZone">
+              <input type="file" id="photoUpload" accept="image/*" multiple onchange="handleFileUpload(this)">
+              <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+              <div class="upload-text">Drag & drop atau klik untuk upload</div>
+              <div class="upload-hint">Maks 5MB, JPG/PNG</div>
+              <div class="file-preview" id="filePreview"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="fab fa-whatsapp"></i> No WhatsApp</label>
+            <div class="input-group">
+              <div class="input-prefix">+62</div>
+              <input type="text" id="whatsapp" class="form-input" placeholder="8123456789">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Batal</button>
+            <button type="submit" class="btn btn-primary btn-glow"><i class="fas fa-paper-plane"></i> Submit Laporan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER DASHBOARD -->
+  <div id="page-dashboard-user" class="page">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <h2>Dashboard Saya</h2>
+        <div class="user-info-card glass-effect">
+          <div class="user-avatar" id="userAvatar">U</div>
+          <div>
+            <div class="user-name" id="userName">User Pelanggan</div>
+            <div class="user-role"><i class="fas fa-user"></i> Pelanggan</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card glass-effect purple"><div class="stat-icon"><i class="fas fa-list"></i></div><div class="stat-content"><div class="stat-value" id="totalReports">0</div><div class="stat-label">Total</div></div></div>
+        <div class="stat-card glass-effect green"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-content"><div class="stat-value" id="doneReports">0</div><div class="stat-label">Selesai</div></div></div>
+        <div class="stat-card glass-effect orange"><div class="stat-icon"><i class="fas fa-spinner"></i></div><div class="stat-content"><div class="stat-value" id="processReports">0</div><div class="stat-label">Diproses</div></div></div>
+        <div class="stat-card glass-effect red"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-content"><div class="stat-value" id="pendingReports">0</div><div class="stat-label">Pending</div></div></div>
+      </div>
+
+      <!-- Survey Card -->
+      <div class="survey-card glass-effect">
+        <div class="survey-icon"><i class="fas fa-smile-beam"></i></div>
+        <div class="survey-content">
+          <h3>Bagaimana Pelayanan Kami?</h3>
+          <p>Bantu kami meningkatkan kualitas layanan dengan mengisi survei kepuasan singkat.</p>
+          <a href="#" id="dashboardSurveyLink" target="_blank" class="btn btn-primary btn-glow">
+            <i class="fas fa-clipboard-check"></i> Isi Survei Kepuasan
+          </a>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3><i class="fas fa-history"></i> Laporan Terbaru</h3>
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="filterUserReports('all')">Semua</button>
+          <button class="filter-btn" onclick="filterUserReports('active')">Aktif</button>
+          <button class="filter-btn" onclick="filterUserReports('selesai')">Selesai</button>
+        </div>
+      </div>
+      <div class="report-list" id="userReportList"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="page-dashboard-admin" class="page">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <h2>Dashboard Admin</h2>
+        <div class="user-info-card glass-effect">
+          <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+          <div>
+            <div class="user-name">Admin Panel</div>
+            <div class="user-role"><i class="fas fa-crown"></i> Administrator</div>
+          </div>
+        </div>
+      </div>
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card gradient-purple"><div class="admin-stat-icon"><i class="fas fa-inbox"></i></div><div class="admin-stat-value" id="adminTotal">0</div><div class="admin-stat-label">Total Laporan</div></div>
+        <div class="admin-stat-card gradient-orange"><div class="admin-stat-icon"><i class="fas fa-cogs"></i></div><div class="admin-stat-value" id="adminProses">0</div><div class="admin-stat-label">Sedang Diproses</div></div>
+        <div class="admin-stat-card gradient-green"><div class="admin-stat-icon"><i class="fas fa-check-double"></i></div><div class="admin-stat-value" id="adminDone">0</div><div class="admin-stat-label">Selesai</div></div>
+        <div class="admin-stat-card gradient-red"><div class="admin-stat-icon"><i class="fas fa-hourglass-half"></i></div><div class="admin-stat-value" id="adminPending">0</div><div class="admin-stat-label">Pending</div></div>
+      </div>
+      <div class="admin-table-container glass-effect">
+        <div class="admin-table-header">
+          <h3><i class="fas fa-table"></i> Laporan Terbaru</h3>
+          <div class="table-actions">
+            <div class="search-box">
+              <i class="fas fa-search"></i>
+              <input type="text" class="table-search" placeholder="Cari ID, Pelapor, Kategori..." oninput="filterReports(this.value)">
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="renderAdminTable()"><i class="fas fa-sync-alt"></i> Refresh</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteAllReports()"><i class="fas fa-trash"></i> Hapus Semua</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pelapor</th>
+                <th>WhatsApp</th>
+                <th>Kategori</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL PAGE -->
+  <div id="page-detail" class="page">
+    <div class="detail-container">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Kembali</button>
+      <div class="detail-card glass-effect">
+        <div class="detail-header">
+          <h2 id="detailTitle">Detail #LP-001</h2>
+          <span class="status-badge diproses" id="detailStatus">Diproses</span>
+        </div>
+        
+        <div class="detail-grid">
+          <div class="detail-field">
+            <label><i class="fas fa-user"></i> Pelapor</label>
+            <div class="value" id="detailReporter">-</div>
+          </div>
+          <div class="detail-field">
+            <label><i class="fab fa-whatsapp"></i> No WhatsApp</label>
+            <div class="value" id="detailWhatsapp">-</div>
+          </div>
+          <div class="detail-field">
+            <label><i class="fas fa-clock"></i> Waktu Antar</label>
+            <div class="value" id="detailOrder">-</div>
+          </div>
+          <div class="detail-field">
+            <label><i class="fas fa-tag"></i> Kategori</label>
+            <div class="value" id="detailCategory">-</div>
+          </div>
+          <div class="detail-field" style="grid-column: span 2;">
+            <label><i class="fas fa-calendar"></i> Tanggal Laporan</label>
+            <div class="value" id="detailDate">-</div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h4><i class="fas fa-align-left"></i> Deskripsi Masalah</h4>
+          <div class="detail-desc" id="detailDesc">-</div>
+        </div>
+
+        <div class="photo-section">
+          <h4><i class="fas fa-image"></i> Bukti Foto</h4>
+          <div class="photo-placeholder">
+            <div class="no-photo">
+              <i class="fas fa-image"></i>
+              <p>Belum ada foto</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Survey Inline (Muncul jika status Selesai) -->
+        <div class="survey-inline" id="detailSurveySection" style="display: none;">
+          <div class="survey-inline-content glass-effect">
+            <i class="fas fa-heart"></i>
+            <span>Terima kasih telah menggunakan layanan kami! <a href="#" id="detailSurveyLink" target="_blank" class="survey-link">Isi survei kepuasan di sini →</a></span>
+          </div>
+        </div>
+
+        <!-- User Response View -->
+        <div class="admin-response-view" id="userResponseView" style="display: none;">
+          <h4><i class="fas fa-reply"></i> Respon dari Admin</h4>
+          <div class="response-display" id="userResponseDisplay">
+            <p class="no-response">Belum ada respon dari admin</p>
+          </div>
+        </div>
+
+        <!-- Admin Response Section -->
+        <div class="admin-response-section" id="adminResponseSection" style="display: none;">
+          <h4><i class="fas fa-reply"></i> Respon Admin</h4>
+          <textarea class="response-textarea" id="adminResponse" placeholder="Tulis respon untuk pelanggan..."></textarea>
+          <div class="status-actions">
+            <label>Update Status:</label>
+            <div class="status-buttons">
+              <button class="status-btn pending" onclick="setStatus(this, 'Pending')"><i class="fas fa-clock"></i> Pending</button>
+              <button class="status-btn proses" onclick="setStatus(this, 'Diproses')"><i class="fas fa-spinner"></i> Diproses</button>
+              <button class="status-btn selesai" onclick="setStatus(this, 'Selesai')"><i class="fas fa-check"></i> Selesai</button>
+              <button class="status-btn terlambat" onclick="setStatus(this, 'Terlambat')"><i class="fas fa-exclamation-triangle"></i> Terlambat</button>
+            </div>
+          </div>
+          <button class="btn btn-success btn-block" onclick="saveAdminResponse()"><i class="fas fa-save"></i> Simpan Respon</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal glass-effect">
+      <button class="modal-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
+      <div class="auth-header">
+        <div class="auth-icon"><i class="fas fa-user-shield"></i></div>
+        <h2 id="authTitle">Login</h2>
+        <p id="authSubtitle">Masuk ke akun Anda</p>
+      </div>
+      <div class="auth-toggle">
+        <button class="toggle-btn active" id="btnLoginToggle" onclick="switchAuthMode('login')"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <button class="toggle-btn" id="btnRegisterToggle" onclick="switchAuthMode('register')"><i class="fas fa-user-plus"></i> Daftar</button>
+      </div>
+      <div class="auth-form" id="loginForm">
+        <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="loginEmail" class="form-input" placeholder="email@contoh.com"></div>
+        <div class="form-group"><label><i class="fas fa-lock"></i> Password</label>
+          <div class="password-input"><input type="password" id="loginPassword" class="form-input" placeholder="Masukkan password"><button class="toggle-password" onclick="togglePassword('loginPassword')"><i class="fas fa-eye"></i></button></div>
+        </div>
+        <button class="btn btn-primary btn-block btn-glow" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+        <div class="auth-divider">atau</div>
+        <button class="btn btn-outline btn-block" onclick="demoAdminLogin()"><i class="fas fa-user-cog"></i> Demo Login Admin</button>
+      </div>
+      <div class="auth-form" id="registerForm" style="display: none;">
+        <div class="form-group"><label><i class="fas fa-user"></i> Nama Lengkap <span class="required">*</span></label><input type="text" id="regName" class="form-input" placeholder="Nama lengkap Anda"></div>
+        <div class="form-group"><label><i class="fas fa-envelope"></i> Email <span class="required">*</span></label><input type="email" id="regEmail" class="form-input" placeholder="email@contoh.com"></div>
+        <div class="form-group"><label><i class="fas fa-lock"></i> Password <span class="required">*</span></label>
+          <div class="password-input"><input type="password" id="regPassword" class="form-input" placeholder="Minimal 6 karakter" oninput="checkPasswordStrength(this.value)"><button class="toggle-password" onclick="togglePassword('regPassword')"><i class="fas fa-eye"></i></button></div>
+          <div class="password-strength" id="passwordStrength"></div>
+        </div>
+        <div class="form-group"><label><i class="fab fa-whatsapp"></i> No WhatsApp</label><input type="text" id="regWhatsapp" class="form-input" placeholder="08123456789"></div>
+        <button class="btn btn-success btn-block btn-glow" onclick="handleRegister()"><i class="fas fa-user-plus"></i> Daftar Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAB Button -->
+  <div class="fab-container" id="fabBtn" style="display: none;">
+    <button class="fab-btn" onclick="handleLaporClick()"><i class="fas fa-plus"></i></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
